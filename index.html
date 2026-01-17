@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Premium Lifestyle Brand</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-[#fafafa] text-zinc-900">
+
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-zinc-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="#" onclick="showPage('home')" class="text-2xl font-bold tracking-tighter">AURA</a>
+            
+            <div class="hidden md:flex space-x-10 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500">
+                <div class="hidden md:flex space-x-10 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500">
+                    <a href="#home" class="hover:text-black transition">Home</a>
+                    <a href="#products" class="hover:text-black transition">Products</a>
+                    <a href="#about" class="hover:text-black transition">Our Story</a>
+                    <a href="#contact" class="hover:text-black transition">Contact</a>
+                </div>
+                
+            </div>
+
+            <div class="flex items-center space-x-5">
+                <div class="relative cursor-pointer" onclick="toggleCart()">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home">
+        <header class="relative h-[80vh] bg-zinc-900 flex items-center">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80" class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <div class="relative max-w-7xl mx-auto px-6 text-white w-full">
+                <p class="uppercase tracking-widest text-sm mb-4">Established 2026</p>
+                <h1 class="text-5xl md:text-7xl font-light leading-tight mb-8 max-w-2xl">Modern Essentials for the Conscious Individual.</h1>
+                <button onclick="showPage('products')" class="bg-white text-black px-12 py-4 font-bold text-xs uppercase tracking-widest hover:invert transition">Shop the Collection</button>
+            </div>
+        </header>
+    </section>
+
+    <section id="products" class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-light mb-12">The Collection</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-12" id="product-grid">
+                </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <span class="text-zinc-400 uppercase tracking-widest text-xs">Behind the Brand</span>
+            <h2 class="text-4xl font-light mt-6 mb-10 leading-relaxed">We believe in quality over quantity, crafting pieces that last a lifetime and respect the environment.</h2>
+            <div class="grid md:grid-cols-2 gap-12 text-left">
+                <p class="text-zinc-600 leading-loose">Founded in 2026, AURA was born out of a desire to simplify the modern wardrobe. Every fabric is ethically sourced, and every garment is produced in small batches to reduce waste.</p>
+                <p class="text-zinc-600 leading-loose">Our mission is to bridge the gap between high-fashion aesthetics and sustainable manufacturing. We don't follow trends; we define quality.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-zinc-50">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-20">
+            <div>
+                <h2 class="text-4xl font-light mb-6">Get in Touch</h2>
+                <p class="text-zinc-500 mb-10 leading-loose">Have a question about your order or our materials? Our team is available Monday—Friday, 9am—5pm EST.</p>
+                <div class="space-y-4 text-sm">
+                    <p><strong>Email:</strong> concierge@aura-brand.com</p>
+                    <p><strong>Studio:</strong> 123 Design District, New York, NY</p>
+                </div>
+            </div>
+            <form id="contactForm" onsubmit="event.preventDefault(); alert('Message Sent Successfully!');" class="space-y-6">
+                <div class="grid grid-cols-2 gap-6">
+                    <input type="text" placeholder="First Name" class="w-full bg-white border border-zinc-200 p-4 text-sm focus:outline-none focus:border-black" required>
+                    <input type="text" placeholder="Last Name" class="w-full bg-white border border-zinc-200 p-4 text-sm focus:outline-none focus:border-black" required>
+                </div>
+                <input type="email" placeholder="Email Address" class="w-full bg-white border border-zinc-200 p-4 text-sm focus:outline-none focus:border-black" required>
+                <textarea rows="5" placeholder="Your Message" class="w-full bg-white border border-zinc-200 p-4 text-sm focus:outline-none focus:border-black" required></textarea>
+                <button type="submit" class="w-full bg-black text-white py-4 font-bold uppercase text-xs tracking-widest hover:bg-zinc-800 transition">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="cart-drawer" class="fixed right-0 top-0 h-full w-full max-w-md bg-white z-[60] translate-x-full p-8 shadow-2xl transition-transform duration-300">
+        <div class="flex justify-between items-center mb-8"><h3 class="text-xl font-bold">Cart</h3><button onclick="toggleCart()"><i data-lucide="x"></i></button></div>
+        <div id="cart-items" class="space-y-6"></div>
+        <div class="absolute bottom-0 left-0 w-full p-8 border-t bg-zinc-50">
+            <div class="flex justify-between mb-4 font-bold text-lg"><span>Total</span><span id="cart-total">$0.00</span></div>
+            <button class="w-full bg-black text-white py-4 font-bold uppercase text-xs tracking-widest">Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // 1. Navigation Logic
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => section.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // 2. Product Data
+        const products = [
+            { id: 1, name: "Minimalist Linen Shirt", price: 120, img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80" },
+            { id: 2, name: "Canvas Weekend Bag", price: 210, img: "https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=800&q=80" },
+            { id: 3, name: "Essential Sunglasses", price: 180, img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=80" },
+            { id: 4, name: "Ceramic Watch", price: 340, img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" }
+        ];
+
+        // 3. Render Products
+        const grid = document.getElementById('product-grid');
+        products.forEach(p => {
+            grid.innerHTML += `
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4">
+                        <img src="${p.img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <button onclick="addToCart(${p.id})" class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur py-3 text-[10px] font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all">Add to Cart</button>
+                    </div>
+                    <h3 class="text-sm font-medium">${p.name}</h3>
+                    <p class="text-zinc-500 text-sm">$${p.price}.00</p>
+                </div>
+            `;
+        });
+
+        // 4. Cart Logic
+        let cart = [];
+        function toggleCart() { document.getElementById('cart-drawer').classList.toggle('translate-x-full'); }
+        function addToCart(id) {
+            const p = products.find(x => x.id === id);
+            cart.push(p);
+            document.getElementById('cart-count').innerText = cart.length;
+            renderCart();
+            toggleCart();
+        }
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = cart.map((item, i) => `
+                <div class="flex justify-between items-center text-sm">
+                    <span>${item.name}</span>
+                    <span>$${item.price}</span>
+                </div>
+            `).join('');
+            const total = cart.reduce((s, i) => s + i.price, 0);
+            document.getElementById('cart-total').innerText = `$${total}.00`;
+        }
+    </script>
+</body>
+</html>
